@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, Sprout, GraduationCap, Calendar } from "lucide-react";
+import { Download, Sprout, GraduationCap, Calendar, ShoppingCart, Car, Home } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Portfolio = () => {
@@ -26,7 +26,55 @@ const Portfolio = () => {
       stack: ["React", "TypeScript", "Node.js", "Supabase", "Tailwind CSS"],
       accent: "accent" as const,
     },
+    {
+      icon: ShoppingCart,
+      title: "B2B E-Commerce Platform (Admin & User Panels)",
+      period: "Freelancing Project",
+      description:
+        "A full-stack B2B e-commerce platform with two separate portals — a professional admin panel and a dedicated user panel — each with independent, role-based login. Currently supporting 10,000+ users per day, with traffic distributed across multiple servers to maintain high availability and consistent performance at that scale.",
+      stack: ["React", "Node.js", "REST APIs", "Role-Based Auth", "Multi-Server Architecture", "MongoDB"],
+      accent: "success" as const,
+    },
+    {
+      icon: Car,
+      title: "Premium Car Travels — Fleet Booking Website",
+      period: "Freelancing Project",
+      description:
+        "A car rental and travel booking platform with a premium, polished UI/UX. Features an intuitive, conversion-focused user panel that lets customers browse and book vehicle fleets quickly, built to reflect a premium brand identity and improve booking completion rates.",
+      stack: ["React", "Tailwind CSS", "Booking Flow", "Responsive UI", "Payment Integration"],
+      accent: "primary" as const,
+    },
+    {
+      icon: Home,
+      title: "Real Estate Listings Website",
+      period: "Freelancing Project",
+      description:
+        "A property listings platform with an attractive, user-friendly front end for browsing homes, paired with a professional admin panel for full property management — adding, updating, and removing listings and handling day-to-day site administration.",
+      stack: ["React", "Admin Dashboard", "CRUD Operations", "Property Search", "Responsive Design"],
+      accent: "accent" as const,
+    },
   ];
+
+  const accentStyles = {
+    primary: {
+      bg: "bg-primary/10",
+      text: "text-primary",
+      border: "border-primary/20",
+      badgeBorder: "border-primary/30",
+    },
+    accent: {
+      bg: "bg-accent/10",
+      text: "text-accent",
+      border: "border-accent/20",
+      badgeBorder: "border-accent/30",
+    },
+    success: {
+      bg: "bg-success/10",
+      text: "text-success",
+      border: "border-success/20",
+      badgeBorder: "border-success/30",
+    },
+  };
 
   return (
     <section id="portfolio" className="py-12 md:py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
@@ -36,7 +84,7 @@ const Portfolio = () => {
             My <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Projects</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 md:mb-8 px-2">
-            A selection of full-stack projects I've designed and built
+            A selection of full-stack projects and freelancing work I've designed and built
           </p>
 
           <div className="flex justify-center">
@@ -79,25 +127,19 @@ const Portfolio = () => {
 
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 perspective-container">
           {projects.map((project, idx) => {
-            const isPrimary = project.accent === "primary";
+            const accent = accentStyles[project.accent];
             return (
               <Card
                 key={idx}
-                className={`p-5 sm:p-8 card-gradient hover-lift hover-glow ${
-                  isPrimary ? "border-primary/20" : "border-accent/20"
-                }`}
+                className={`p-5 sm:p-8 card-gradient hover-lift hover-glow ${accent.border}`}
               >
                 <div className="space-y-4 sm:space-y-5">
                   <div className="flex items-start gap-3 sm:gap-4">
                     <div
-                      className={`p-2.5 sm:p-3 rounded-lg flex-shrink-0 icon-3d ${
-                        isPrimary ? "bg-primary/10" : "bg-accent/10"
-                      }`}
+                      className={`p-2.5 sm:p-3 rounded-lg flex-shrink-0 icon-3d ${accent.bg}`}
                     >
                       <project.icon
-                        className={`w-5 h-5 sm:w-6 sm:h-6 ${
-                          isPrimary ? "text-primary" : "text-accent"
-                        }`}
+                        className={`w-5 h-5 sm:w-6 sm:h-6 ${accent.text}`}
                       />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -124,11 +166,7 @@ const Portfolio = () => {
                         <Badge
                           key={tech}
                           variant="outline"
-                          className={`text-xs sm:text-sm ${
-                            isPrimary
-                              ? "border-primary/30 text-primary"
-                              : "border-accent/30 text-accent"
-                          }`}
+                          className={`text-xs sm:text-sm ${accent.badgeBorder} ${accent.text}`}
                         >
                           {tech}
                         </Badge>

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Download, Sprout, GraduationCap, Calendar, ShoppingCart, Car, Home } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 const Portfolio = () => {
   const { toast } = useToast();
@@ -93,30 +94,16 @@ const Portfolio = () => {
               size="lg"
               className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-semibold px-6 sm:px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
               onClick={() => {
-                fetch('/resume.pdf', { method: 'HEAD' })
-                  .then((response) => {
-                    if (response.ok) {
-                      const link = document.createElement('a');
-                      link.href = '/resume.pdf';
-                      link.download = 'Vineel_Bavisetti_Resume.pdf';
-                      document.body.appendChild(link);
-                      link.click();
-                      document.body.removeChild(link);
-                      toast({
-                        title: "Resume Downloaded",
-                        description: "Thanks for your interest! My resume has been downloaded.",
-                      });
-                    } else {
-                      throw new Error('Resume file not found');
-                    }
-                  })
-                  .catch(() => {
-                    toast({
-                      title: "Resume Not Available",
-                      description: "Please add your resume.pdf file to the public folder to enable downloads.",
-                      variant: "destructive",
-                    });
-                  });
+                const link = document.createElement('a');
+                link.href = resumeAsset.url;
+                link.download = 'Vineel_Bavisetti_Resume.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                toast({
+                  title: "Resume Downloaded",
+                  description: "Thanks for your interest! My updated resume has been downloaded.",
+                });
               }}
             >
               <Download className="w-5 h-5 mr-2" />

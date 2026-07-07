@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, Sprout, GraduationCap, Calendar, ShoppingCart, Car, Home } from "lucide-react";
+import { Download, Sprout, Calendar, ShoppingCart, Car, Home } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 

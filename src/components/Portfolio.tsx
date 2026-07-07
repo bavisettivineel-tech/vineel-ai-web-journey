@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, Sprout, GraduationCap, Calendar, ShoppingCart, Car, Home } from "lucide-react";
+import { Download, Sprout, Calendar, ShoppingCart, Car, Home } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
@@ -17,15 +17,6 @@ const Portfolio = () => {
         "Developed a full-stack AI-powered farming platform that detects crop diseases from uploaded images, provides instant prevention methods, delivers daily weather updates, recommends suitable crops based on soil type, previous crop history, and land area, and displays nearby market prices to help farmers make data-driven decisions.",
       stack: ["React (Vite)", "MongoDB", "REST APIs", "AI Image Analysis", "Weather API", "Market Price API"],
       accent: "primary" as const,
-    },
-    {
-      icon: GraduationCap,
-      title: "VRK Solutions – AI-Powered Education Platform",
-      period: "Dec 2025 – Jan 2026",
-      description:
-        "Engineered a full-stack learning platform supporting curriculum from primary through degree level; integrated an AI summarisation layer that reduces average study material length by 65%.",
-      stack: ["React", "TypeScript", "Node.js", "Supabase", "Tailwind CSS"],
-      accent: "accent" as const,
     },
     {
       icon: ShoppingCart,

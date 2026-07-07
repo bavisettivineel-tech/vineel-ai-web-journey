@@ -73,16 +73,16 @@ const Hero = () => {
             {/* Quick Stats */}
             <div className="flex flex-wrap gap-4 sm:gap-6 justify-center lg:justify-start pt-4 md:pt-8">
               <div className="text-center min-w-[60px]">
-                <div className="text-xl sm:text-2xl font-bold text-white">1+</div>
-                <div className="text-xs sm:text-sm text-white/80">Years Learning</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">3+</div>
+                <div className="text-xs sm:text-sm text-white/80">Years</div>
               </div>
               <div className="text-center min-w-[60px]">
-                <div className="text-xl sm:text-2xl font-bold text-white">3+</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">5+</div>
                 <div className="text-xs sm:text-sm text-white/80">Technologies</div>
               </div>
               <div className="text-center min-w-[60px]">
-                <div className="text-xl sm:text-2xl font-bold text-white">1</div>
-                <div className="text-xs sm:text-sm text-white/80">Major Project</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">10+</div>
+                <div className="text-xs sm:text-sm text-white/80">Major Projects</div>
               </div>
             </div>
           </div>

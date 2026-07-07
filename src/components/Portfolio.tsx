@@ -19,15 +19,6 @@ const Portfolio = () => {
       accent: "primary" as const,
     },
     {
-      icon: GraduationCap,
-      title: "VRK Solutions – AI-Powered Education Platform",
-      period: "Dec 2025 – Jan 2026",
-      description:
-        "Engineered a full-stack learning platform supporting curriculum from primary through degree level; integrated an AI summarisation layer that reduces average study material length by 65%.",
-      stack: ["React", "TypeScript", "Node.js", "Supabase", "Tailwind CSS"],
-      accent: "accent" as const,
-    },
-    {
       icon: ShoppingCart,
       title: "B2B E-Commerce Platform (Admin & User Panels)",
       period: "Freelancing Project",

@@ -1,319 +1,333 @@
 import { useState, useRef, useEffect } from "react";
-import { Card } from "@/components/ui/card";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { MessageSquare, Send, X, Bot, User, Settings } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { MessageSquare, Send, X, User } from "lucide-react";
 
 interface Message {
   id: string;
   content: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   timestamp: Date;
 }
+
+const quickPrompts = [
+  "About VRK Solutions",
+  "Show flagship projects",
+  "Technical skills",
+  "How to hire Vineel?",
+];
 
 const ChatAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: '1',
-      content: "Hi! I'm Vineel's AI assistant. I can help you learn more about his projects, skills, and experience. What would you like to know?",
-      role: 'assistant',
-      timestamp: new Date()
-    }
+      id: "1",
+      content:
+        "Hi! I'm Vineel's assistant. Ask me about VRK Solutions, his flagship projects, skills, experience, or how to get in touch.",
+      role: "assistant",
+      timestamp: new Date(),
+    },
   ]);
   const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { toast } = useToast();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, isLoading]);
 
-  const portfolioContext = `
-    You are an AI assistant for Vineel Bavisetti's portfolio website. Here's information about Vineel:
-    
-    ABOUT VINEEL:
-    - Computer Engineering student at KIET Group of Institutions, pursuing Diploma in Computer Engineering (CME)
-    - Passionate about web development and AI technologies
-    - Building modern web applications and exploring AI solutions
-    - Available for freelance work
-    
-    SKILLS:
-    - Frontend: HTML, CSS, React, Tailwind CSS
-    - Programming: Python, C
-    - Currently learning modern web technologies and AI/ML
-    
-    PROJECTS:
-    Web Development:
-    - Vineel Services: A comprehensive travel service booking webpage with RTC, railway, and airway booking functionalities built with HTML, CSS, and JavaScript
-    
-    Python Projects:
-    1. Bus Ticket Reservation System - Interactive booking system with multiple destinations and pricing
-    2. Simple Chatbot - Conversational bot with pattern matching
-    3. Contact Book Manager - CRUD operations for contact management
-    4. Electricity Bill Calculator - Utility bill calculator with tiered pricing
-    5. Rock Paper Scissors Game - Classic game with score tracking
-    6. Stock Portfolio Tracker - Investment portfolio manager with value calculation
-    
-    FREELANCING SERVICES:
-    1. Web Development - Starting at ₹5,000
-       - Responsive Design, React & Tailwind CSS, Fast Performance, SEO Optimized
-    2. Python Development - Starting at ₹3,000
-       - Custom Scripts, Data Management, API Integration, Automation Tools
-    3. Full Stack Projects - Starting at ₹8,000
-       - Database Design, User Authentication, API Development, Deployment Support
-    
-    Why Choose Vineel:
-    - Quick turnaround time
-    - Clean and maintainable code
-    - Regular project updates
-    - Post-delivery support
-    - Affordable pricing
-    - Quality guaranteed
-    
-    Please answer questions about Vineel's background, projects, skills, experience, and freelancing services in a helpful and professional manner. Keep responses concise but informative.
-  `;
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 140);
+    }
+  }, [isOpen]);
 
   const getLocalResponse = (userInput: string): string => {
     const input = userInput.toLowerCase();
-    
-    // Simple greetings
-    if (input.includes('hello') || input.includes('hi') || input.includes('hey')) {
-      return "Hello! I'm here to help you learn more about Vineel Bavisetti's work and experience. Feel free to ask about his projects, skills, education, or anything else you'd like to know!";
+
+    if (
+      input.includes("vrk") ||
+      input.includes("founder") ||
+      input.includes("company")
+    ) {
+      return "Vineel Bavisetti is the Founder of VRK Solutions, his tech & digital solutions venture focused on delivering modern web platforms, AI-powered applications, and scalable full-stack solutions tailored for businesses and clients.";
     }
-    
-    // How are you
-    if (input.includes('how are you') || input.includes('how r u') || input.includes('how do you do')) {
-      return "I'm doing great, thank you for asking! I'm here to help answer your questions about Vineel's portfolio. How can I assist you today?";
+
+    if (
+      /\b(hello|hi|hey|good morning|good afternoon|good evening|whats up|what's up|wassup)\b/.test(
+        input
+      )
+    ) {
+      return "Hello! I'm here to help you explore Vineel Bavisetti's portfolio — including VRK Solutions, his projects, skills, and experience. What would you like to know?";
     }
-    
-    // What's up / casual greetings
-    if (input.includes("what's up") || input.includes('whats up') || input.includes('wassup') || input.includes('sup')) {
-      return "Not much! Just here to help you learn about Vineel's awesome projects and skills. What would you like to know?";
+
+    if (input.includes("thank")) {
+      return "You're welcome! Let me know if you'd like to learn anything else about Vineel's work or reach out for a project.";
     }
-    
-    // Good morning/afternoon/evening
-    if (input.includes('good morning') || input.includes('good afternoon') || input.includes('good evening')) {
-      return "Good day to you! How can I help you explore Vineel's portfolio today?";
+
+    if (input.includes("bye") || input.includes("see you")) {
+      return "Goodbye! Thanks for exploring Vineel's portfolio.";
     }
-    
-    // Thank you
-    if (input.includes('thank') || input.includes('thanks')) {
-      return "You're welcome! Feel free to ask if you have any other questions about Vineel's work!";
+
+    if (
+      input.includes("project") ||
+      input.includes("work") ||
+      input.includes("portfolio") ||
+      input.includes("agrigold") ||
+      input.includes("ecommerce") ||
+      input.includes("e-commerce") ||
+      input.includes("car") ||
+      input.includes("real estate")
+    ) {
+      return "Here are Vineel's featured projects:\n\n• AI AgriGold – Smart farming assistant with crop disease detection, weather updates, crop recommendations, and market prices.\n• VRK Solutions: AI-Powered Education Platform – Full-stack learning platform (primary through degree) with AI summarization shortening study material by 65%.\n• B2B E-Commerce Platform – Dual Admin & User portals supporting 10,000+ daily users across multiple servers.\n• ChatCode – Real-time chat app with Supabase Realtime, WebRTC voice/video calls, presence, and read receipts.\n• Personal Portfolio (vineelbavisetti.in) – Responsive React/TypeScript showcase with 100/100 Lighthouse performance.\n• Premium Car Travels & Real Estate Listings – Freelancing booking & property management platforms.";
     }
-    
-    // Goodbye
-    if (input.includes('bye') || input.includes('goodbye') || input.includes('see you') || input.includes('see ya')) {
-      return "Goodbye! Thanks for checking out Vineel's portfolio. Feel free to come back anytime!";
+
+    if (
+      input.includes("skill") ||
+      input.includes("technology") ||
+      input.includes("tech") ||
+      input.includes("stack") ||
+      input.includes("python") ||
+      input.includes("react")
+    ) {
+      return "Vineel's technical stack:\n\n• Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Flutter, Vite\n• Backend: Node.js, Express.js, REST API Design, Authentication, Authorization\n• Database: PostgreSQL (Supabase), MongoDB, SQL, Database Schema Design\n• Languages: Python, JavaScript, TypeScript, Java, Dart, SQL\n• Tools & Cloud: Git, GitHub, Vercel, Netlify, AWS, Testing, CI/CD, Agile/Scrum, Deployment";
     }
-    
-    // Who are you
-    if (input.includes('who are you') || input.includes('what are you')) {
-      return "I'm an AI assistant designed to help you learn about Vineel Bavisetti - his projects, skills, and experience. Think of me as your guide to exploring his portfolio!";
+
+    if (
+      input.includes("experience") ||
+      input.includes("internship") ||
+      input.includes("x-factor") ||
+      input.includes("codsoft") ||
+      input.includes("codealpha")
+    ) {
+      return "Vineel's experience includes:\n\n• Founder & Full Stack Developer — VRK Solutions (Freelance, 2026 – Present)\n• Full Stack Developer — Anuverse Studios (Q3 – Q4 2025)\n• Editor, Thumbnail Designer & AI Tools Researcher — X-Factor Company (founded by Rajesh Adapa)\n• Python Developer Intern — CodAlpha (3 standalone apps, 40% faster execution)\n• Python Developer Intern — CodSoft (5 projects, 60% faster CLI inventory tool)";
     }
-    
-    // What can you do
-    if (input.includes('what can you do') || input.includes('how can you help') || input.includes('can you help')) {
-      return "I can tell you all about Vineel's projects, technical skills, educational background, and help you get in touch with him. Just ask me anything you'd like to know!";
+
+    if (
+      input.includes("education") ||
+      input.includes("college") ||
+      input.includes("kiet")
+    ) {
+      return "Vineel is pursuing a Diploma in Computer Engineering (CME) at KIET Group of Institutions (1st Year). Completed 10th Grade with 65%.";
     }
-    
-    // Nice to meet you
-    if (input.includes('nice to meet') || input.includes('pleasure to meet')) {
-      return "Nice to meet you too! I'm excited to tell you about Vineel's work. What would you like to know?";
+
+    if (
+      input.includes("freelance") ||
+      input.includes("hire") ||
+      input.includes("service")
+    ) {
+      return "Vineel is available for freelancing through VRK Solutions:\n\n• Web Development\n• Python Development\n• Full Stack Projects\n\nSend a message in the Contact section or on WhatsApp to discuss your project requirements!";
     }
-    
-    if (input.includes('skill') || input.includes('technology') || input.includes('tech')) {
-      return "Vineel's core skills include HTML, CSS, React, Tailwind CSS, Python, and C programming. He's currently learning modern web technologies and exploring AI/ML development. He has experience building responsive web applications and interactive Python projects.";
+
+    if (
+      input.includes("price") ||
+      input.includes("pricing") ||
+      input.includes("cost") ||
+      input.includes("rate")
+    ) {
+      return "Every project is scoped individually based on your requirements. Reach out through the Contact section or WhatsApp and Vineel will reply within 24 hours!";
     }
-    
-    if (input.includes('project') || input.includes('work') || input.includes('portfolio')) {
-      return "Vineel has worked on several impressive projects:\n\n• Vineel Services - A comprehensive travel booking webpage with RTC, railway, and airway booking functionalities\n• Bus Ticket Reservation System - Interactive booking with multiple destinations\n• Simple Chatbot - Pattern-matching conversational bot\n• Contact Book Manager - Full CRUD operations for contact management\n• Electricity Bill Calculator - Utility calculator with tiered pricing\n• Rock Paper Scissors Game - Classic game with score tracking\n• Stock Portfolio Tracker - Investment portfolio manager\n\nAll projects showcase his web development and Python programming skills.";
+
+    if (
+      input.includes("contact") ||
+      input.includes("email") ||
+      input.includes("whatsapp") ||
+      input.includes("phone")
+    ) {
+      return "Email: vineelbavisettiwork@gmail.com\nPhone / WhatsApp: +91 93988 45947\nLinkedIn: linkedin.com/in/vineel-bavisetti\nGitHub: github.com/bavisettivineel-tech\nLocation: Andhra Pradesh, India";
     }
-    
-    if (input.includes('education') || input.includes('college') || input.includes('study')) {
-      return "Vineel is currently pursuing a Diploma in Computer Engineering (CME) at KIET Group of Institutions. He's passionate about web development and AI technologies, constantly learning and building modern applications.";
-    }
-    
-    if (input.includes('contact') || input.includes('reach') || input.includes('email')) {
-      return "You can reach out to Vineel through the contact section on this website. He's always open to discussing new opportunities, collaborations, or answering questions about his projects!";
-    }
-    
-    if (input.includes('experience') || input.includes('background') || input.includes('internship')) {
-      return "Vineel has completed internships at both CodSoft and CodeAlpha in Python programming domain. He's an aspiring Computer Engineering student with hands-on experience in web development and Python programming. He has built multiple projects ranging from travel booking systems to AI chatbots, showcasing his versatility in both frontend and backend development.";
-    }
-    
-    if (input.includes('freelance') || input.includes('freelancing') || input.includes('hire') || input.includes('services') || input.includes('pricing') || input.includes('cost')) {
-      return "Vineel offers professional freelancing services:\n\n💻 Web Development (₹5,000+): Responsive design, React & Tailwind CSS, SEO optimized\n🐍 Python Development (₹3,000+): Custom scripts, automation, API integration\n🚀 Full Stack Projects (₹8,000+): Database design, authentication, deployment\n\nWhy choose Vineel? Quick turnaround, clean code, regular updates, post-delivery support, affordable pricing, and quality guaranteed!\n\nReady to start? Contact him through the contact section!";
-    }
-    
-    if (input.includes('python')) {
-      return "Vineel has extensive Python experience with projects like Bus Ticket Reservation System, Contact Book Manager, Electricity Bill Calculator, Rock Paper Scissors Game, and Stock Portfolio Tracker. His Python projects demonstrate skills in GUI development, data management, and interactive applications.";
-    }
-    
-    if (input.includes('web') || input.includes('html') || input.includes('css') || input.includes('react')) {
-      return "Vineel specializes in modern web development using HTML, CSS, React, and Tailwind CSS. His flagship project 'Vineel Services' is a comprehensive travel booking webpage that demonstrates his frontend development skills and user experience design.";
-    }
-    
-    if (input.includes('github') || input.includes('repository') || input.includes('code')) {
-      return "Vineel maintains an active GitHub profile with multiple repositories showcasing his projects. You can find his work on GitHub, including the Vineel Services project and various Python applications. His repositories demonstrate clean code practices and project documentation.";
-    }
-    
-    return "That's a great question! I can tell you about Vineel's projects (like Vineel Services and his Python applications), his technical skills (HTML, CSS, React, Python), his education at KIET Group of Institutions, or help you get in touch with him. What specifically would you like to know more about?";
+
+    return "I can tell you about VRK Solutions, Vineel's 4 flagship projects, tech stack, internships, education at KIET, or how to hire him. Try one of the quick buttons below!";
   };
 
-  const sendMessage = async () => {
-    if (!inputMessage.trim()) return;
+  const sendMessage = (text?: string) => {
+    const messageToSend = (text ?? inputMessage).trim();
+    if (!messageToSend || isLoading) return;
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      content: inputMessage,
-      role: 'user',
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    const currentInput = inputMessage;
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: Date.now().toString(),
+        content: messageToSend,
+        role: "user",
+        timestamp: new Date(),
+      },
+    ]);
     setInputMessage("");
     setIsLoading(true);
 
-    // Simulate a brief delay for more natural conversation feel
     setTimeout(() => {
-      const response = getLocalResponse(currentInput);
-      const aiResponse: Message = {
-        id: (Date.now() + 1).toString(),
-        content: response,
-        role: 'assistant',
-        timestamp: new Date()
-      };
-
-      setMessages(prev => [...prev, aiResponse]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          content: getLocalResponse(messageToSend),
+          role: "assistant",
+          timestamp: new Date(),
+        },
+      ]);
       setIsLoading(false);
-    }, 1000);
+    }, 450);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       sendMessage();
     }
   };
 
-  if (!isOpen) {
-    return (
-      <div className="fixed bottom-6 right-6 z-50">
-        <Button
-          onClick={() => setIsOpen(true)}
-          className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 bg-primary text-white hover:bg-primary/90"
-        >
-          <MessageSquare className="w-6 h-6" />
-        </Button>
-      </div>
-    );
-  }
-
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      <Card className="w-80 h-96 flex flex-col shadow-2xl border-primary/20">
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-border bg-gradient-to-r from-primary/5 to-accent/5">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-              <Bot className="w-4 h-4 text-primary" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">AI Assistant</h3>
-              <p className="text-xs text-muted-foreground">Ask about Vineel's work</p>
-            </div>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsOpen(false)}
-            className="w-8 h-8 p-0"
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+      <AnimatePresence mode="wait">
+        {!isOpen ? (
+          <motion.button
+            key="chat-fab"
+            type="button"
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.85, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsOpen(true)}
+            aria-label="Open portfolio assistant"
+            aria-expanded={false}
+            className="w-14 h-14 rounded-full bg-[#FF4829] hover:bg-[#E03A1E] text-[#FBF9F5] shadow-[0_14px_32px_-8px_rgba(255,72,41,0.5)] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171412] focus-visible:ring-offset-2"
           >
-            <X className="w-4 h-4" />
-          </Button>
-        </div>
-
-
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={`flex items-start gap-2 ${
-                message.role === 'user' ? 'flex-row-reverse' : 'flex-row'
-              }`}
-            >
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                message.role === 'user' 
-                  ? 'bg-accent/10' 
-                  : 'bg-primary/10'
-              }`}>
-                {message.role === 'user' ? (
-                  <User className="w-3 h-3 text-accent" />
-                ) : (
-                  <Bot className="w-3 h-3 text-primary" />
-                )}
-              </div>
-              <div className={`max-w-[75%] ${
-                message.role === 'user' ? 'text-right' : 'text-left'
-              }`}>
-                <div className={`p-3 rounded-lg text-sm ${
-                  message.role === 'user'
-                    ? 'bg-accent text-white'
-                    : 'bg-muted text-foreground'
-                }`}>
-                  {message.content}
-                </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </p>
-              </div>
-            </div>
-          ))}
-          {isLoading && (
-            <div className="flex items-start gap-2">
-              <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
-                <Bot className="w-3 h-3 text-primary" />
-              </div>
-              <div className="bg-muted p-3 rounded-lg">
-                <div className="flex gap-1">
-                  <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"></div>
-                  <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce delay-100"></div>
-                  <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce delay-200"></div>
+            <MessageSquare className="w-5 h-5" aria-hidden="true" />
+          </motion.button>
+        ) : (
+          <motion.div
+            key="chat-panel"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            role="dialog"
+            aria-label="Vineel portfolio assistant"
+            className="w-[calc(100vw-32px)] sm:w-[370px] h-[min(510px,calc(100svh-100px))] bg-[#FBF9F5] text-[#171412] rounded-2xl border border-[#171412]/15 shadow-[0_28px_64px_-20px_rgba(23,20,18,0.28)] flex flex-col overflow-hidden"
+          >
+            {/* Header (Light Editorial) */}
+            <div className="flex items-center justify-between px-4 py-3.5 bg-[#EFE9DF] hairline-b">
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-full bg-[#FF4829] text-[#FBF9F5] flex items-center justify-center">
+                  <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-heading font-bold text-sm text-[#171412] leading-tight">
+                    Portfolio Assistant
+                  </h3>
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5F5A56]">
+                    Vineel · VRK Solutions
+                  </p>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close assistant"
+                className="min-w-[40px] min-h-[40px] rounded-full bg-[#FBF9F5] border border-[#171412]/15 text-[#171412] hover:border-[#FF4829] hover:text-[#FF4829] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4829]"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
-          )}
-          <div ref={messagesEndRef} />
-        </div>
 
-        {/* Input */}
-        <div className="p-4 border-t border-border">
-          <div className="flex gap-2">
-            <Input
-              value={inputMessage}
-              onChange={(e) => setInputMessage(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder="Ask about Vineel's projects..."
-              disabled={isLoading}
-              className="flex-1"
-            />
-            <Button
-              onClick={sendMessage}
-              disabled={isLoading || !inputMessage.trim()}
-              size="sm"
-              className="px-3"
-            >
-              <Send className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </Card>
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F6F4F0]">
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex items-start gap-2 ${
+                    message.role === "user" ? "flex-row-reverse" : "flex-row"
+                  }`}
+                >
+                  <span
+                    className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
+                      message.role === "user"
+                        ? "bg-[#171412] text-[#FBF9F5]"
+                        : "bg-[#FBF9F5] border border-[#171412]/15 text-[#FF4829]"
+                    }`}
+                  >
+                    {message.role === "user" ? (
+                      <User className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </span>
+                  <div
+                    className={`max-w-[80%] ${
+                      message.role === "user" ? "text-right" : "text-left"
+                    }`}
+                  >
+                    <div
+                      className={`px-3.5 py-2.5 rounded-2xl text-sm whitespace-pre-line leading-relaxed ${
+                        message.role === "user"
+                          ? "bg-[#171412] text-[#FBF9F5] rounded-tr-sm"
+                          : "bg-[#FBF9F5] text-[#171412] border border-[#171412]/10 rounded-tl-sm"
+                      }`}
+                    >
+                      {message.content}
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {isLoading && (
+                <div className="flex items-start gap-2">
+                  <span className="w-7 h-7 rounded-full bg-[#FBF9F5] border border-[#171412]/15 text-[#FF4829] flex items-center justify-center">
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="bg-[#FBF9F5] border border-[#171412]/10 px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1.5">
+                    <span className="w-1.5 h-1.5 bg-[#FF4829] rounded-full animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-[#FF4829] rounded-full animate-bounce [animation-delay:120ms]" />
+                    <span className="w-1.5 h-1.5 bg-[#FF4829] rounded-full animate-bounce [animation-delay:240ms]" />
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Quick Prompts */}
+            <div className="px-3 py-2 bg-[#FBF9F5] hairline-t flex gap-1.5 overflow-x-auto no-scrollbar">
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => sendMessage(prompt)}
+                  disabled={isLoading}
+                  className="font-mono-tech text-[10px] whitespace-nowrap px-3 py-1.5 rounded-full bg-[#EFE9DF] text-[#171412] hover:bg-[#FF4829] hover:text-[#FBF9F5] transition-colors flex-shrink-0"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            {/* Input */}
+            <div className="p-3 bg-[#FBF9F5] hairline-t flex gap-2">
+              <Input
+                ref={inputRef}
+                value={inputMessage}
+                onChange={(e) => setInputMessage(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Ask about Vineel..."
+                disabled={isLoading}
+                aria-label="Message input"
+                className="flex-1 h-11 rounded-full bg-[#F6F4F0] border-[#171412]/15 text-[#171412] focus-visible:ring-[#FF4829]"
+              />
+              <Button
+                onClick={() => sendMessage()}
+                disabled={isLoading || !inputMessage.trim()}
+                aria-label="Send message"
+                variant="hero"
+                size="icon"
+                className="flex-shrink-0"
+              >
+                <Send className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

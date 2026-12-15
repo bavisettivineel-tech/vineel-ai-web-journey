@@ -1,169 +1,199 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Code, Brain, Users, Lightbulb, Palette, Search, Server, Database, Languages, Wrench } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  BookOpen,
+  Code,
+  Compass,
+  Database,
+  Languages,
+  Lightbulb,
+  Palette,
+  Search,
+  Server,
+  Users,
+  Wrench,
+} from "lucide-react";
+import { Reveal } from "@/components/Reveal";
+
+const skillCategories = [
+  {
+    index: "01",
+    label: "Frontend",
+    icon: Code,
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Flutter",
+      "Vite",
+    ],
+  },
+  {
+    index: "02",
+    label: "Backend",
+    icon: Server,
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "Authentication",
+      "Authorization",
+      "Server-side Logic",
+    ],
+  },
+  {
+    index: "03",
+    label: "Database",
+    icon: Database,
+    items: [
+      "PostgreSQL (Supabase)",
+      "MongoDB",
+      "SQL",
+      "Database Schema Design",
+    ],
+  },
+  {
+    index: "04",
+    label: "Languages",
+    icon: Languages,
+    items: ["Python", "JavaScript", "TypeScript", "Java", "Dart", "SQL"],
+  },
+  {
+    index: "05",
+    label: "Tools & Cloud",
+    icon: Wrench,
+    items: [
+      "Git",
+      "GitHub",
+      "Vercel",
+      "Netlify",
+      "AWS",
+      "Testing",
+      "CI/CD",
+      "Agile/Scrum",
+      "Deployment",
+      "Responsive Design",
+      "API Integration",
+    ],
+  },
+];
+
+const softSkills = [
+  { name: "Problem Solving", icon: Lightbulb },
+  { name: "Teamwork", icon: Users },
+  { name: "Creativity", icon: Palette },
+  { name: "Research", icon: Search },
+  { name: "Communication", icon: Users },
+  { name: "Critical Thinking", icon: Compass },
+];
 
 const Skills = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.3 }
-    );
-    const element = document.getElementById('skills');
-    if (element) observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  const skillCategories = [
-    {
-      label: "Frontend",
-      icon: Code,
-      accent: "primary" as const,
-      items: ["React", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Flutter"],
-    },
-    {
-      label: "Backend",
-      icon: Server,
-      accent: "accent" as const,
-      items: ["Node.js", "REST API Design", "Server-side Logic"],
-    },
-    {
-      label: "Database",
-      icon: Database,
-      accent: "primary" as const,
-      items: ["MongoDB", "Supabase (PostgreSQL)", "Database Schema Design"],
-    },
-    {
-      label: "Languages",
-      icon: Languages,
-      accent: "accent" as const,
-      items: ["Python", "JavaScript", "TypeScript", "Java", "Dart"],
-    },
-    {
-      label: "Tools & Practices",
-      icon: Wrench,
-      accent: "primary" as const,
-      items: ["Git", "Agile/Scrum", "Responsive Design", "Performance Optimisation", "API Integration"],
-    },
-  ];
-
-  const softSkills = [
-    { name: "Problem Solving", icon: Lightbulb },
-    { name: "Teamwork", icon: Users },
-    { name: "Creativity", icon: Palette },
-    { name: "Research", icon: Search },
-    { name: "Communication", icon: Users },
-    { name: "Critical Thinking", icon: Brain },
-  ];
-
   return (
-    <section id="skills" className="py-12 md:py-20 bg-gradient-to-br from-accent/5 via-background to-primary/5">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6">
-            My <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Skills</span>
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-2">
-            A blend of technical expertise and soft skills that drive innovation and collaboration
-          </p>
-        </div>
+    <section
+      id="skills"
+      className="relative py-20 md:py-28 bg-[#F6F4F0] text-[#171412] hairline-b"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Header */}
+        <Reveal className="grid lg:grid-cols-12 gap-6 items-end pb-10 mb-4 hairline-b">
+          <div className="lg:col-span-7">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#FF4829] block mb-3">
+              03 / CAPABILITIES
+            </span>
+            <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-[#171412] leading-[1.05]">
+              Technical <span className="text-[#FF4829]">Skills</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base sm:text-lg text-[#5F5A56] leading-relaxed">
+              A blend of technical expertise and soft skills that drive innovation and collaboration.
+            </p>
+          </div>
+        </Reveal>
 
-        {/* Technical Skills Categories */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 perspective-container mb-8 md:mb-12">
+        {/* Swiss Editorial Ledger Rows */}
+        <div className="divide-y divide-[#171412]/12 hairline-b mb-14">
           {skillCategories.map((cat, idx) => {
-            const isPrimary = cat.accent === "primary";
+            const Icon = cat.icon;
             return (
-              <Card
-                key={cat.label}
-                className={`p-5 sm:p-6 card-gradient hover-lift hover-glow ${
-                  isPrimary ? "border-primary/20" : "border-accent/20"
-                } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-                style={{ animationDelay: `${idx * 100}ms` }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className={`p-2 sm:p-2.5 rounded-lg icon-3d ${
-                      isPrimary ? "bg-primary/10" : "bg-accent/10"
-                    }`}
-                  >
-                    <cat.icon
-                      className={`w-5 h-5 ${isPrimary ? "text-primary" : "text-accent"}`}
-                    />
+              <Reveal key={cat.label} delay={idx * 60}>
+                <div className="py-7 sm:py-8 grid md:grid-cols-12 gap-5 items-center group hover:bg-[#EFE9DF]/45 -mx-4 px-4 sm:-mx-6 sm:px-6 rounded-xl transition-colors duration-250">
+                  <div className="md:col-span-4 flex items-center gap-4">
+                    <span className="font-mono-tech text-xs text-[#FF4829] font-medium">
+                      {cat.index}
+                    </span>
+                    <span className="w-10 h-10 rounded-full bg-[#FBF9F5] border border-[#171412]/12 flex items-center justify-center text-[#171412] group-hover:bg-[#FF4829] group-hover:text-[#FBF9F5] group-hover:border-[#FF4829] transition-colors">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#171412]">
+                      {cat.label}
+                    </h3>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-foreground">{cat.label}</h3>
+
+                  <div className="md:col-span-8 flex flex-wrap gap-2">
+                    {cat.items.map((item) => (
+                      <span
+                        key={item}
+                        className="font-mono-tech text-xs sm:text-[13px] px-3.5 py-2 rounded-full bg-[#FBF9F5] border border-[#171412]/12 text-[#171412] hover:border-[#FF4829] hover:text-[#FF4829] transition-colors"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {cat.items.map((item) => (
-                    <Badge
-                      key={item}
-                      variant="outline"
-                      className={`text-xs sm:text-sm ${
-                        isPrimary
-                          ? "border-primary/30 text-primary"
-                          : "border-accent/30 text-accent"
-                      }`}
-                    >
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </Card>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Soft Skills */}
-        <Card className="p-5 sm:p-8 card-gradient border-accent/20 hover-lift hover-glow">
-          <div className="flex items-center gap-3 mb-5 sm:mb-6">
-            <div className="p-2 sm:p-3 bg-accent/10 rounded-lg">
-              <Brain className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">Soft Skills</h3>
+        <Reveal delay={80} className="mb-12">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-heading text-2xl font-bold text-[#171412]">
+              Soft Skills
+            </h3>
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5F5A56]">
+              06 TRAITS
+            </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            {softSkills.map((skill, index) => (
-              <div
-                key={skill.name}
-                className={`p-3 sm:p-4 bg-gradient-to-br from-card to-card-hover rounded-lg border border-accent/10 hover-lift neu-card transition-all duration-300 ${
-                  isVisible ? "animate-fade-in" : "opacity-0"
-                }`}
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex flex-col items-center text-center space-y-1.5 sm:space-y-2">
-                  <div className="p-1.5 sm:p-2 bg-accent/10 rounded-full">
-                    <skill.icon className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-                  </div>
-                  <span className="font-medium text-foreground text-xs sm:text-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            {softSkills.map((skill) => {
+              const Icon = skill.icon;
+              return (
+                <div
+                  key={skill.name}
+                  className="editorial-card rounded-2xl p-5 flex flex-col items-start gap-3"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#EFE9DF] text-[#FF4829] flex items-center justify-center">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="font-heading text-sm font-semibold text-[#171412]">
                     {skill.name}
                   </span>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        </Card>
+        </Reveal>
 
-        {/* Continuous Learning */}
-        <div className="mt-10 md:mt-16 text-center">
-          <Card className="p-5 sm:p-8 card-gradient border-primary/20 max-w-4xl mx-auto">
-            <div className="space-y-4 md:space-y-6">
-              <div className="flex items-center justify-center gap-3">
-                <div className="p-2 sm:p-3 bg-primary/10 rounded-lg">
-                  <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground">Continuous Learning</h3>
-              </div>
-              <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-                As a passionate learner, I'm constantly exploring new technologies and methodologies —
-                currently going deeper into advanced AI concepts, modern full-stack frameworks, and
-                scalable backend architecture.
+        {/* Continuous Learning Statement */}
+        <Reveal delay={120}>
+          <div className="rounded-2xl bg-[#EFE9DF] border border-[#171412]/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <span className="w-12 h-12 rounded-full bg-[#FBF9F5] border border-[#171412]/12 text-[#FF4829] flex items-center justify-center flex-shrink-0">
+              <BookOpen className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <div>
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#FF4829] block mb-1">
+                CONTINUOUS LEARNING
+              </span>
+              <p className="text-sm sm:text-base text-[#171412] leading-relaxed max-w-3xl">
+                As a passionate learner, I'm constantly exploring new technologies and methodologies — currently going deeper into advanced AI concepts, modern full-stack frameworks, and scalable backend architecture.
               </p>
             </div>
-          </Card>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
